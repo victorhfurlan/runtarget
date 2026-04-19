@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RunTarget - Performance de Corrida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══ LOADING SCREEN ═══ -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+          <path d="M18 30 C20 22, 24 18, 30 16" stroke="url(#lg)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#16a34a"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+        </svg>
+        <span>RunTarget</span>
+      </div>
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Sincronizando com Strava...</p>
+    </div>
+  </div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="22" stroke="url(#logo-g)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+          <path d="M18 30 C20 22, 24 18, 30 16" stroke="url(#logo-g)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <defs><linearGradient id="logo-g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#16a34a"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+        </svg>
+        <span>RunTarget</span>
+      </a>
+      <nav class="nav">
+        <a href="#" class="nav-link active"><i class="fas fa-home"></i> Início</a>
+        <a href="#" class="nav-link"><i class="fas fa-running"></i> Minhas Corridas</a>
+        <a href="#" class="nav-link"><i class="fas fa-chart-bar"></i> Relatórios</a>
+      </nav>
+      <div class="user-area">
+        <div class="strava-badge">
+          <span class="badge-label">API</span>
+          <span class="badge-brand">STRAVA</span>
+        </div>
+        <div class="user-profile" id="user-profile">
+          <img src="" alt="Avatar" id="user-avatar" class="user-avatar">
+          <span id="user-name" class="user-name">Carregando...</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main class="main">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Sua Performance<br>de Corrida</h1>
+        <p class="hero-subtitle">Avaliação completa do seu desempenho<br>como atleta através dos dados do <strong>Strava API</strong>.</p>
+        <button class="btn-cta" onclick="loadDashboard()">
+          <i class="fas fa-play"></i> Nova Análise
+        </button>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-runner">
+          <svg viewBox="0 0 300 300" class="runner-svg">
+            <!-- Dynamic runner silhouette -->
+            <defs>
+              <linearGradient id="runner-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0f4c3a" />
+                <stop offset="50%" stop-color="#16a34a" />
+                <stop offset="100%" stop-color="#0d9488" />
+              </linearGradient>
+              <linearGradient id="arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#16a34a" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#16a34a" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <!-- Performance arc -->
+            <circle cx="150" cy="150" r="120" fill="none" stroke="#e5e7eb" stroke-width="8" stroke-dasharray="500 254" transform="rotate(-90 150 150)" opacity="0.3"/>
+            <circle cx="150" cy="150" r="120" fill="none" stroke="url(#arc-grad)" stroke-width="8" stroke-dasharray="400 354" stroke-linecap="round" transform="rotate(-90 150 150)" class="arc-progress"/>
+            <!-- Runner figure -->
+            <g transform="translate(90, 60) scale(0.5)" fill="url(#runner-grad)">
+              <path d="M140 30c16.5 0 30-13.5 30-30h-10c0 11-9 20-20 20s-20-9-20-20h-10c0 16.5 13.5 30 30 30z" opacity="0.9"/>
+              <path d="M195 85l-30-25c-5-4-12-5-18-2l-25 15-35-20c-8-4-18-1-22 7s-1 18 7 22l45 25c5 3 11 2 15-1l20-15 15 12-40 80c-3 7 0 15 7 18s15 0 18-7l35-70 10 50c1 7 8 12 15 12h40c8 0 14-6 14-14s-6-14-14-14h-28l-15-70c-2-8-7-15-14-23z"/>
+              <path d="M65 280l30-60c3-7 0-15-7-18s-15 0-18 7l-30 60c-3 7 0 15 7 18s15 0 18-7z" opacity="0.85"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-strava-badge">
+          <span class="api-tag">API</span>
+          <span class="strava-tag">STRAVA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRIC CARDS -->
+    <section class="metrics-section">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <div class="metric-icon distance"><i class="fas fa-route"></i></div>
+            <div class="metric-label">Distância<br><span class="metric-period" id="metric-period-dist">Últimas semanas</span></div>
+            <i class="fas fa-chevron-right metric-arrow"></i>
+          </div>
+          <div class="metric-value" id="total-distance">--</div>
+          <div class="metric-detail">
+            <span><i class="fas fa-shoe-prints"></i> Ritmo Médio</span>
+            <span id="avg-pace-detail" class="metric-detail-value">--</span>
+            <span class="metric-trend positive" id="pace-trend">--%</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <div class="metric-icon time"><i class="fas fa-stopwatch"></i></div>
+            <div class="metric-label">Tempo<br><span class="metric-period">Total corrido</span></div>
+            <i class="fas fa-chevron-right metric-arrow"></i>
+          </div>
+          <div class="metric-value" id="total-time">--</div>
+          <div class="metric-detail">
+            <span><i class="fas fa-heartbeat"></i> Frequência Cardíaca Média</span>
+            <span id="avg-hr-detail" class="metric-detail-value">-- bpm</span>
+            <span class="metric-trend" id="hr-badge">0+</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <div class="metric-icon frequency"><i class="fas fa-calendar-check"></i></div>
+            <div class="metric-label">Frequência Semanal<br><span class="metric-period" id="freq-city">--</span></div>
+            <i class="fas fa-chevron-right metric-arrow"></i>
+          </div>
+          <div class="metric-value"><span id="weekly-frequency">--</span> corridas</div>
+          <div class="metric-detail">
+            <span><i class="fas fa-mountain"></i> Altitude Acunnulada</span>
+            <span id="total-elevation" class="metric-detail-value">-- m</span>
+            <span class="metric-trend positive" id="elev-trend">+-- m</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS & HIGHLIGHTS -->
+    <section class="analysis-section">
+      <div class="analysis-grid">
+        <!-- Performance Chart -->
+        <div class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Análise de Performance</h2>
+            <div class="card-filter">
+              <select id="chart-period" onchange="updateChart()">
+                <option value="weeks">Últimas Semanas</option>
+                <option value="months">Últimos Meses</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-athlete-info">
+            <img src="" alt="" id="chart-avatar" class="chart-avatar">
+            <div>
+              <strong id="chart-name">--</strong>
+              <p id="chart-pace-label"><i class="fas fa-shoe-prints"></i> --</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+          </div>
+          <div class="chart-footer">
+            <div class="chart-stat">
+              <i class="fas fa-shoe-prints"></i>
+              <div>
+                <span class="chart-stat-label">Melhor Ritmo</span>
+                <strong id="footer-best-pace">--</strong>
+              </div>
+            </div>
+            <div class="chart-stat">
+              <i class="fas fa-road"></i>
+              <div>
+                <span class="chart-stat-label">Total Corrido</span>
+                <strong id="footer-total-dist">--</strong>
+              </div>
+            </div>
+            <div class="chart-stat">
+              <i class="fas fa-heartbeat"></i>
+              <div>
+                <span class="chart-stat-label">FC Média</span>
+                <strong id="footer-avg-hr">--</strong>
+              </div>
+            </div>
+            <div class="chart-stat">
+              <i class="fas fa-mountain"></i>
+              <div>
+                <span class="chart-stat-label">Ganhos de Elevação</span>
+                <strong id="footer-elevation">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="card highlights-card">
+          <h2 class="card-title">Destaques</h2>
+          <div class="highlights-list">
+            <div class="highlight-item">
+              <div class="highlight-badge green" id="highlight-dist-day">--</div>
+              <div class="highlight-info">
+                <strong>Maior Distância</strong>
+                <span id="highlight-distance">-- km em --</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-badge teal" id="highlight-pace-day">--</div>
+              <div class="highlight-info">
+                <strong>Melhor Ritmo</strong>
+                <span id="highlight-pace">-- min/km em --</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-badge dark" id="highlight-elev-day">--</div>
+              <div class="highlight-info">
+                <strong>Maior Elevação</strong>
+                <span id="highlight-elevation">-- m em --</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="showFullReport()">
+            Ver Relatório Completo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILED ANALYSIS -->
+    <section class="detail-section">
+      <div class="detail-grid">
+        <!-- Detailed chart with run list -->
+        <div class="card detail-chart-card">
+          <div class="card-header">
+            <h2 class="card-title">Análise de Performance</h2>
+            <div class="card-filter">
+              <select id="detail-period">
+                <option value="weeks">Últimas Semanas</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-athlete-info">
+            <img src="" alt="" id="detail-avatar" class="chart-avatar">
+            <div>
+              <strong id="detail-name">--</strong>
+              <p id="detail-pace-label"><i class="fas fa-shoe-prints"></i> --</p>
+            </div>
+          </div>
+          <div class="detail-stats-sidebar">
+            <div class="detail-stat-item">
+              <i class="fas fa-shoe-prints"></i>
+              <div>
+                <strong>Melhor Ritmo</strong>
+                <span id="detail-best-pace">--</span>
+              </div>
+            </div>
+            <div class="detail-stat-item">
+              <i class="fas fa-heartbeat"></i>
+              <div>
+                <strong>FC Média</strong>
+                <span id="detail-avg-hr">--</span>
+              </div>
+            </div>
+            <div class="detail-stat-item">
+              <i class="fas fa-tachometer-alt"></i>
+              <div>
+                <strong>Velocidade</strong>
+                <span id="detail-speed">--</span>
+              </div>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="detailChart"></canvas>
+          </div>
+          <div class="detail-chart-footer">
+            <div class="detail-footer-stat">
+              <div class="footer-icon pace"><i class="fas fa-shoe-prints"></i></div>
+              <span id="detail-footer-pace">-- min/km</span>
+            </div>
+            <div class="detail-footer-stat">
+              <div class="footer-icon hr"><i class="fas fa-heartbeat"></i></div>
+              <span id="detail-footer-hr">-- bpm</span>
+            </div>
+            <div class="detail-footer-stat">
+              <div class="footer-icon elev"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <span>Ganhos Zona</span>
+                <strong id="detail-footer-zone">-- m</strong>
+              </div>
+            </div>
+            <div class="detail-footer-stat">
+              <div class="footer-icon elev-gain"><i class="fas fa-mountain"></i></div>
+              <div>
+                <span>Ganhos de Elevação</span>
+                <strong id="detail-footer-elev">-- m</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heart Rate Card -->
+        <div class="card hr-card">
+          <div class="hr-header">
+            <h3>FC: Média</h3>
+            <span class="hr-trend" id="hr-trend-badge">^-- </span>
+          </div>
+          <div class="hr-value" id="hr-big-value">-- <span>bpm</span></div>
+          <div class="chart-container chart-container-sm">
+            <canvas id="hrChart"></canvas>
+          </div>
+          <div class="hr-zones">
+            <div class="zone zone-1">
+              <span class="zone-time" id="zone1-time">-- min</span>
+              <span class="zone-label">Zona 1</span>
+            </div>
+            <div class="zone zone-2">
+              <span class="zone-time" id="zone2-time">-- min</span>
+              <span class="zone-label">Zona 2</span>
+            </div>
+            <div class="zone zone-3">
+              <span class="zone-time" id="zone3-time">-- min</span>
+              <span class="zone-label">Zona 3</span>
+            </div>
+          </div>
+          <button class="btn-outline" onclick="showFullReport()">
+            Ver Relatório Completo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT RUNS TABLE -->
+    <section class="runs-section">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Corridas Recentes</h2>
+        </div>
+        <div class="runs-table-wrapper">
+          <table class="runs-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Nome</th>
+                <th>Distância</th>
+                <th>Tempo</th>
+                <th>Ritmo</th>
+                <th>FC Média</th>
+                <th>Elevação</th>
+              </tr>
+            </thead>
+            <tbody id="runs-table-body">
+              <tr><td colspan="7" class="table-loading">Carregando corridas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 RunTarget. Dados via Strava API.</p>
+      <div class="footer-links">
+        <a href="https://www.strava.com" target="_blank" rel="noopener">Strava</a>
+        <a href="https://github.com/victorhfurlan/runtarget" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
